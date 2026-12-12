@@ -30,9 +30,9 @@ int main (int argc, char** argv)
     std::string infile;
 
     // input file name
-    if (argc > 2)
+    if (argc >= 2)
     {
-        if(rank == 0)
+        if(rank == 0 && argc > 2)
         {
             log_msg<CDF::LogLevel::WARNING>("Only one input line argument is needed. Additional input line arguments will be ignored.");
         }
@@ -42,20 +42,13 @@ int main (int argc, char** argv)
         // initialize parser object
         inputs = new InputStruct(infile);
     }
-    else if (argc < 2)
+    else
     {
         if(rank == 0)
         {
             log_msg<CDF::LogLevel::WARNING>("Missing name of input file for Laplace solver. Using default values from input parser.");
-            inputs  = new InputStruct();
         }
-    }
-    else
-    {
-        infile = argv[1];
-
-        // initialize parser object
-        inputs = new InputStruct(infile);
+        inputs  = new InputStruct();
     }
 
     // print input options being used from the root rank

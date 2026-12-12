@@ -14,9 +14,6 @@ target_include_directories( cpu_framework PUBLIC
    $ENV{INPUT_FRAMEWORK_DIR}/include
 )
 
-# FIXME: Does this need to be PUBLIC ?
-target_link_libraries(cpu_framework PUBLIC input_framework)
-
 ###### Add target and dependencies for unit tests ##############
 set( BUILD_TEST $ENV{BUILD_XDF_TESTS})
 if (BUILD_TEST)

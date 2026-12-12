@@ -2,6 +2,7 @@
 
 #include "datasetbase.h"
 #include "indexdataset.h"
+#include "extractor.hpp"
 
 template <class T, uint8_t DIMS>
 class dataSet : public dataSetBase

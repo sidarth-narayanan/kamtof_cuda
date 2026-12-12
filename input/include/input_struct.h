@@ -16,8 +16,8 @@ public:
     int  solver_type     = 0;     // Type of linear solver: 0 ==> Jacobi, 1 ==> BiCGSTAB
     int  num_iter        = 10;    // Number of itrerations that the linear solver will perform
     strict_fp_t tol_val  = 1000;  // Tolerance at which the solver will stop
-    size_t gpu_global_range  = 262144;  // Global range for GPU kernels
-    size_t gpu_local_range  = 256;  // Global range for GPU kernels
+    size_t gpu_global_range  = 1024;  // Global grid size for kernels
+    size_t gpu_local_range  = 256;  // Global block size for kernels
 
     InputStruct(std::string input_file);
 
@@ -34,6 +34,7 @@ public:
     
     void print_input_struct();
     
+    // The definition is in a cpp only because all the uses of this function is meant to restricted to that cpp file
     template <typename T>
     void print_variable_value(const std::string& varname, T& value);
 

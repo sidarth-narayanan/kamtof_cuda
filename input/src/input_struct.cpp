@@ -7,6 +7,7 @@
 
 #include "fp_data_types.h"
 #include "input_struct.h"
+#include "mpi_utils.h"
 
 InputStruct* inputs;
 
@@ -25,7 +26,7 @@ static const std::vector<std::string> reference_input_strings = {"use_gpu_solver
 void error_out(const std::string& err_msg)
 {
     std::cout << " ERROR : " << err_msg << std::endl;
-    std::exit(EXIT_FAILURE);
+    mpi_abort();
 }
 
 /**
@@ -139,7 +140,7 @@ void InputStruct::parse_input_value(std::string& input_string,
     int pos = line.find(input_string);
 
     // initialize temporary string
-    std::string temp_str = line.erase(pos, pos + input_str_length);
+    std::string temp_str = line.erase(pos, input_str_length);
 
     // remove all spaces in the temp_str
     temp_str.erase(remove(temp_str.begin(), temp_str.end(), ' '), temp_str.end());
@@ -201,17 +202,17 @@ void InputStruct::parse_input_value(std::string& input_string,
         }
         else
         {
-            std::string err_msg = "input option not recognized for tol_val. Valid inputs: 0 ==> jacobi, 1 ==> bicgstab";
+            std::string err_msg = "input option not recognized for solver_type. Valid inputs: 0 ==> jacobi, 1 ==> bicgstab";
             error_out(err_msg);
         }
     }
     else if(input_string == "gpu_global_range")
     {
-        this->gpu_global_range = std::stoi(temp_str);
+        this->gpu_global_range = std::stoull(temp_str);
     }
     else if(input_string == "gpu_local_range")
     {
-        this->gpu_local_range = std::stoi(temp_str);
+        this->gpu_local_range = std::stoull(temp_str);
     }
     else
     {

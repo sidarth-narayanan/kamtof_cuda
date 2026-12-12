@@ -73,9 +73,9 @@ set( ENV{CPU_FRAMEWORK_DIR} $ENV{PROJECT_ROOT_DIR}/cpu_framework )
 set( ENV{CPU_SOLVER_DIR} $ENV{PROJECT_ROOT_DIR}/solver/cpu )
 
 # Add the framework subdirs
-add_subdirectory( $ENV{INPUT_FRAMEWORK_DIR} )
-
 add_subdirectory( $ENV{CPU_FRAMEWORK_DIR} )
+
+add_subdirectory( $ENV{INPUT_FRAMEWORK_DIR} )
 
 if (ENABLE_GPU)
    set( ENV{GPU_FRAMEWORK_DIR} $ENV{PROJECT_ROOT_DIR}/gpu_framework )
@@ -105,7 +105,6 @@ target_include_directories( solver PUBLIC
    $ENV{INPUT_FRAMEWORK_DIR}/include
    $ENV{CPU_FRAMEWORK_DIR}/include
    $ENV{CPU_FRAMEWORK_DIR}/include/detail
-   $ENV{INPUT_FRAMEWORK_DIR}/include
 )
 
 if (ENABLE_GPU)
@@ -114,7 +113,7 @@ if (ENABLE_GPU)
       $ENV{GPU_FRAMEWORK_DIR}/include
       $ENV{GPU_FRAMEWORK_DIR}/include/detail
       $ENV{GPU_FRAMEWORK_DIR}/include/util)
-   target_link_libraries(solver cpu_framework gpu_framework MPI::MPI_CXX)
+   target_link_libraries(solver cpu_framework input_framework gpu_framework MPI::MPI_CXX)
 else()
-   target_link_libraries(solver cpu_framework MPI::MPI_CXX)
+   target_link_libraries(solver cpu_framework input_framework MPI::MPI_CXX)
 endif()
