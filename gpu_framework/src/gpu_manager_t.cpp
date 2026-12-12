@@ -510,7 +510,7 @@ void GPUManager_t::allocate_gpu_data_ptr(GPUInstance_t* cur_gpu_instance, const 
     assert(!cur_m_gpu_data); // This function should only be called when the actual m_data is null
 
     // Allocate the actual GPU data using malloc_device
-    cur_m_gpu_data = GDF::malloc_gpu_var(cur_cpu_dsb_ptr->byte_size()); // FIXME
+    cur_m_gpu_data = GDF::malloc_gpu_var(cur_cpu_dsb_ptr->byte_size());
     cur_gpu_dsb_ptr->set_data(cur_m_gpu_data);
     cur_gpu_dsb_ptr->set_size(cur_cpu_dsb_ptr->size());
     if(set_offsets)

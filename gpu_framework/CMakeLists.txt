@@ -21,7 +21,7 @@ target_include_directories( gpu_framework PUBLIC
    $ENV{INPUT_FRAMEWORK_DIR}/include
 )
 
-target_link_libraries(gpu_framework MPI::MPI_CXX cublas cusparse) # FIXME: Add CUDA here
+target_link_libraries(gpu_framework MPI::MPI_CXX cublas cusparse)
 
 set(NVCC_FLAGS_COMMON --expt-relaxed-constexpr)
 set(NVCC_FLAGS_RELEASE -O3)
