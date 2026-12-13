@@ -11,6 +11,7 @@ add_library( cpu_framework ${CpuFrameworkSrcTop} )
 target_include_directories( cpu_framework PUBLIC
    ${CPU_FRAMEWORK_DIR}/include
    ${CPU_FRAMEWORK_DIR}/include/detail
+   $ENV{INPUT_FRAMEWORK_DIR}/include
 )
 
 ###### Add target and dependencies for unit tests ##############
